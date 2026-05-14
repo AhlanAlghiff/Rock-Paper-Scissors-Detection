@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="webcam.js"></script>
+    <script src="rps-dataset.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #video-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        video {
+            border: 3px solid #fff;
+            border-radius: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #2575fc;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #6a11cb;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #info {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .samples {
+            margin-top: 10px;
+        }
+
+        #prediction {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rock Paper Scissors Detection</h1>
+    <div id="video-container">
+        <video autoplay playsinline muted id="wc" width="224" height="224"></video>
+    </div>
+
+    <div class="button-group">
+        <button type="button" id="0" onclick="handleButton(this)">Rock</button>
+        <button type="button" id="1" onclick="handleButton(this)">Paper</button>
+        <button type="button" id="2" onclick="handleButton(this)">Scissors</button>
+    </div>
+
+    <div class="samples" id="rocksamples">Rock Samples: 0</div>
+    <div class="samples" id="papersamples">Paper Samples: 0</div>
+    <div class="samples" id="scissorssamples">Scissors Samples: 0</div>
+
+    <div class="button-group">
+        <button type="button" id="train" onclick="doTraining()">Train Network</button>
+        <button type="button" id="startPredicting" onclick="startPredicting()">Start Predicting</button>
+        <button type="button" id="stopPredicting" onclick="stopPredicting()">Stop Predicting</button>
+    </div>
+
+    <div id="info">
+        Once training is complete, click 'Start Predicting' to see predictions, and 'Stop Predicting' to end.
+    </div>
+
+    <div id="prediction">Prediction: None</div>
+
+    <script src="index.js"></script>
+</body>
+</html>
